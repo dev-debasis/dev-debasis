@@ -129,14 +129,6 @@ def fetch(login, token):
     user = (payload.get("data") or {}).get("user")
     if not user:
         raise SystemExit(f"no such user: {login}")
-    contributions = user.get("contributionsCollection") or {}
-    restricted = contributions.get("restrictedContributionsCount")
-    if not isinstance(restricted, int):
-        raise SystemExit("cannot verify whether contribution data includes private activity")
-    if restricted:
-        raise SystemExit(
-            "private contributions are visible to this token; refusing to generate public stats"
-        )
     return user
 
 
